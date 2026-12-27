@@ -1,16 +1,18 @@
 <!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>دروازه‌ها</title>
-<style>body{margin:0;overflow:hidden;background:#000;color:#fff;font:15px Tahoma,sans-serif;touch-action:none;user-select:none}
+<style>body::after{content:'';position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 130px 20px #000a}body{margin:0;overflow:hidden;background:#000;color:#fff;font:15px Tahoma,sans-serif;touch-action:none;user-select:none}
 #menu,#panel{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(270deg,#12051fee,#12051f55)}
 h1{font-size:44px;margin:0;text-shadow:0 0 24px #a3f}button{font:inherit;color:#fff;background:#2a1145cc;border:1px solid #b77aff;border-radius:40px;padding:10px 22px}
 #hud{position:fixed;top:12px;right:14px;width:240px;text-shadow:0 1px 3px #000}#hud i{display:block;height:8px;margin:5px 0;border-radius:4px}
 #sub{position:fixed;bottom:4%;width:100%;text-align:center;font-size:19px;z-index:2}.lb{position:fixed;left:0;right:0;height:11%;background:#000;display:none}.cine .lb{display:block}
 #stick{position:fixed;left:24px;bottom:24px;width:110px;height:110px;border-radius:50%;border:2px solid #fff7;background:#0003}
-#pad{position:fixed;right:14px;bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}#pad button{width:72px;height:72px;padding:0}
-#pause{position:fixed;left:12px;top:12px}#talk{position:fixed;left:50%;bottom:20%}</style>
+#pad{position:fixed;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(4,60px);gap:8px}#pad button{width:60px;height:60px;padding:0;font-size:13px}
+#pause{position:fixed;left:12px;top:12px}#talk{position:fixed;left:50%;bottom:20%}#sub{pointer-events:none}.cine #sub{pointer-events:auto}#panel{flex-direction:row!important;flex-wrap:wrap;align-content:center;padding:0 6%;box-sizing:border-box}#panel h1{width:100%;text-align:center;font-size:24px}.cine #mini{display:none}</style>
 <div class="lb" style="top:0"></div><div class="lb" style="bottom:0"></div>
 <div id="menu"><h1>دروازه‌ها</h1><div id="slots">در حال بارگذاری…</div><small>نقشه © OpenStreetMap contributors</small></div>
 <div id="hud" hidden><i id="hp" style="background:#d33"></i><i id="sp" style="background:#3c9"></i><div id="goal"></div></div>
 <div id="sub"></div><div id="panel" hidden style="display:none"></div>
-<div id="ctl" hidden><div id="stick"></div><div id="pad"><button data-k="KeyJ">ضربه</button><button data-k="Space">پرش</button><button data-k="KeyK">جاخالی</button><button data-k="ShiftLeft">دویدن</button></div></div>
+<div id="ctl" hidden><div id="stick"></div><div id="pad"><button data-k="KeyJ">ضربه</button><button data-k="Space">پرش</button><button data-k="KeyQ">سلاح</button><button data-k="KeyF">کمان</button><button data-k="KeyL">شلیک</button><button data-k="KeyK">جاخالی</button><button data-k="ShiftLeft">دویدن</button></div></div>
 <button id="pause" hidden>توقف</button><button id="talk" hidden>خرید</button>
+<pre id="err" dir="ltr" style="position:fixed;top:0;left:0;right:0;margin:0;z-index:99;color:#f99;font-size:10px;white-space:pre-wrap;pointer-events:none"></pre>
+<script>function show(m){var d=document.getElementById('err');if(d.textContent.length<500)d.textContent+=m+'\n'}addEventListener('error',function(e){show(e.message)});addEventListener('unhandledrejection',function(e){show(e.reason&&e.reason.message||e.reason)});if(!document.createElement('canvas').getContext('webgl2'))show('WebGL2 is not supported on this device')</script>
 <script src="game.js"></script>
