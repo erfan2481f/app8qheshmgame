@@ -1,0 +1,13 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>body{margin:0;overflow:hidden;background:#000;color:#fff;font:15px Tahoma,sans-serif;touch-action:none;user-select:none}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(270deg,#12051fee,#12051f22)}
+h1{font-size:40px;margin:0;text-shadow:0 0 20px #a3f}button{font:inherit;color:#fff;background:#2a1145cc;border:1px solid #b77aff;border-radius:40px;padding:10px 22px}
+#hud{position:fixed;top:12px;right:14px;width:230px;text-shadow:0 1px 3px #000}#hud i{display:block;height:8px;margin:5px 0;border-radius:4px}
+#sub{position:fixed;top:72%;width:100%;text-align:center;font-size:19px;text-shadow:0 0 6px #000}
+#stick{position:fixed;left:24px;bottom:24px;width:110px;height:110px;border-radius:50%;border:2px solid #fff7;background:#0003}
+#pad{position:fixed;right:14px;bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}#pad button{width:72px;height:72px;padding:0}</style>
+<div id="menu"><h1>قشم: دروازه‌ها</h1><div id="slots"></div><small>نقشه © OpenStreetMap contributors</small></div>
+<div id="hud" hidden><i id="hp" style="background:#d33"></i><i id="sp" style="background:#3c9"></i><div id="goal"></div></div>
+<div id="sub"></div>
+<div id="ctl" hidden><div id="stick"></div><div id="pad"><button data-k="KeyJ">حمله</button><button data-k="Space">پرش</button><button data-k="KeyK">جاخالی</button><button data-k="ShiftLeft">دویدن</button></div></div>
+<script src="game.js"></script>
