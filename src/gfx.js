@@ -22,6 +22,8 @@ c=mix(c,vec3(.45,.24,.3),smoothstep(.45,.75,v)*smoothstep(0.,.2,r.y)*.85);gl_Fra
 #include <colorspace_fragment>
 }`});const sky=new T.Mesh(new T.SphereGeometry(500,32,16),m),e=new T.Scene();e.add(new T.Mesh(sky.geometry,m));
 S.environment=new T.PMREMGenerator(R).fromScene(e,0,1,1000).texture;S.environmentIntensity=.8;S.add(sky);return sky}
+export const brick=tex((x,y)=>{if(x>82&&x<174&&y>72&&y<178)return x%46<4?[200,190,170]:[30,45,60];const row=y>>4,o=x+(row%2)*16,m=o%32<2||y%16<2,v=m?170:110+hash(row,o>>5)*60;return m?[v,v,v]:[v,v*.55,v*.42]},true);
+export const glass=tex((x,y)=>x%64<3||y%64<4?[25,35,45]:[60+y/6,105+y/6,135+y/5],true);
 const soft=new T.MeshBasicMaterial({map:tex((x,y)=>[0,0,0]),transparent:true,depthWrite:false});
 soft.alphaMap=tex((x,y)=>{const v=Math.max(0,1-Math.hypot(x-128,y-128)/128)*200;return[v,v,v]});
 export const blob=()=>{const o=new T.Mesh(new T.PlaneGeometry(1.2,1.2),soft);o.rotation.x=-Math.PI/2;o.position.y=.07;o.userData.blob=1;return o};
